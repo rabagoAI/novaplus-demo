@@ -20,13 +20,18 @@ export default function App() {
           Nova<span style={{ color: '#ff6b35' }}>Pulse</span>
         </span>
         <div className="hidden md:flex items-center gap-8">
-          {['Sound', 'Design', 'Features', 'Buy'].map((item) => (
+          {[
+            { label: 'Sound',    href: '#section-3' },
+            { label: 'Design',   href: '#section-2' },
+            { label: 'Features', href: '#section-4' },
+            { label: 'Buy',      href: '#section-5' },
+          ].map(({ label, href }) => (
             <a
-              key={item}
-              href="#"
+              key={label}
+              href={href}
               className="font-space text-xs text-gray-500 hover:text-white transition-colors duration-200 tracking-[0.1em] uppercase"
             >
-              {item}
+              {label}
             </a>
           ))}
         </div>
@@ -78,7 +83,7 @@ export default function App() {
             Nova<span style={{ color: '#ff6b35' }}>Pulse</span>
           </span>
           <p className="font-space text-xs text-gray-700">
-            © 2024 NovaPulse Audio. All rights reserved.
+            © 2026 NovaPulse Audio. All rights reserved.
           </p>
           <div className="flex gap-6">
             {['Privacy', 'Terms', 'Support'].map((link) => (
