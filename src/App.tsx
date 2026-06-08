@@ -1,0 +1,77 @@
+import { useSmoothScroll } from './hooks/useScrollAnimation'
+import SpeakerModel from './components/SpeakerModel'
+import Hero from './components/Hero'
+import RotationSection from './components/RotationSection'
+import ZoomSection from './components/ZoomSection'
+import FeaturesSection from './components/FeaturesSection'
+import CTASection from './components/CTASection'
+
+export default function App() {
+  useSmoothScroll()
+
+  return (
+    <>
+      {/* Canvas Three.js se inyecta en el body desde SpeakerModel */}
+      <SpeakerModel />
+
+      {/* Navegación */}
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 py-6">
+        <span
+          className="font-space font-bold text-white text-lg tracking-tight"
+          style={{ letterSpacing: '-0.02em' }}
+        >
+          Nova<span style={{ color: '#ff6b35' }}>Pulse</span>
+        </span>
+        <div className="hidden md:flex items-center gap-8">
+          {['Sound', 'Design', 'Features', 'Buy'].map((item) => (
+            <a
+              key={item}
+              href="#"
+              className="font-space text-xs text-gray-500 hover:text-white transition-colors duration-200 tracking-[0.1em] uppercase"
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+        <button
+          className="font-space text-xs tracking-[0.15em] uppercase px-5 py-2.5 rounded-full text-white"
+          style={{ background: 'rgba(255,107,53,0.15)', border: '1px solid rgba(255,107,53,0.3)' }}
+        >
+          Buy €299
+        </button>
+      </nav>
+
+      {/* Secciones */}
+      <main style={{ background: '#0a0a0a' }}>
+        <Hero />
+        <RotationSection />
+        <ZoomSection />
+        <FeaturesSection />
+        <CTASection />
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 py-12 border-t border-white/5" style={{ background: '#0a0a0a' }}>
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <span className="font-space font-bold text-white">
+            Nova<span style={{ color: '#ff6b35' }}>Pulse</span>
+          </span>
+          <p className="font-space text-xs text-gray-700">
+            © 2024 NovaPulse Audio. All rights reserved.
+          </p>
+          <div className="flex gap-6">
+            {['Privacy', 'Terms', 'Support'].map((link) => (
+              <a
+                key={link}
+                href="#"
+                className="font-space text-xs text-gray-700 hover:text-gray-400 transition-colors"
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </>
+  )
+}
