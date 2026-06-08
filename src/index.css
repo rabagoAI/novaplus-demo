@@ -34,9 +34,14 @@ body {
   pointer-events: none;
 }
 
-/* Secciones sobre el canvas */
+/* Secciones sobre la imagen del altavoz */
 .section {
   position: relative;
+  z-index: 10;
+}
+
+/* El contenido sticky dentro de cada sección */
+.section > .sticky {
   z-index: 10;
 }
 

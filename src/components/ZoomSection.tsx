@@ -41,7 +41,7 @@ export default function ZoomSection() {
     <section
       id="section-3"
       className="section relative"
-      style={{ height: '200vh' }}
+      style={{ height: '200vh', zIndex: 20 }}
     >
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center">
         <div ref={textRef} className="text-center relative z-10">

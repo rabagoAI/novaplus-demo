@@ -48,32 +48,36 @@ export default function FeaturesSection() {
   const titleRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    gsap.from(titleRef.current, {
-      opacity: 0,
-      x: 60,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '#section-4',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse',
-      },
-    })
+    gsap.fromTo(titleRef.current,
+      { opacity: 0, x: 60 },
+      {
+        opacity: 1, x: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#section-4',
+          start: 'top 60%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    )
 
     const cards = cardsRef.current?.querySelectorAll('.feature-card')
     if (cards) {
-      gsap.from(cards, {
-        opacity: 0,
-        x: 50,
-        stagger: 0.12,
-        duration: 0.7,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#section-4',
-          start: 'top 55%',
-          toggleActions: 'play none none reverse',
-        },
-      })
+      gsap.fromTo(cards,
+        { opacity: 0, x: 50 },
+        {
+          opacity: 1, x: 0,
+          stagger: 0.12,
+          duration: 0.7,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#section-4',
+            start: 'top 55%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      )
     }
   }, [])
 

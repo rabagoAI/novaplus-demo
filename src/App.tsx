@@ -1,5 +1,5 @@
 import { useSmoothScroll } from './hooks/useScrollAnimation'
-import SpeakerModel from './components/SpeakerModel'
+import SpeakerImage from './components/SpeakerImage'
 import Hero from './components/Hero'
 import RotationSection from './components/RotationSection'
 import ZoomSection from './components/ZoomSection'
@@ -11,10 +11,7 @@ export default function App() {
 
   return (
     <>
-      {/* Canvas Three.js se inyecta en el body desde SpeakerModel */}
-      <SpeakerModel />
-
-      {/* Navegación */}
+      {/* Navegación — fixed, por encima de todo */}
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 py-6">
         <span
           className="font-space font-bold text-white text-lg tracking-tight"
@@ -41,8 +38,32 @@ export default function App() {
         </button>
       </nav>
 
-      {/* Secciones */}
-      <main style={{ background: '#0a0a0a' }}>
+      {/* Secciones + altavoz sticky en el mismo stacking context */}
+      <main style={{ background: '#0a0a0a', position: 'relative' }}>
+
+        {/*
+          Sticky speaker wrapper:
+          - height: 0 → no ocupa espacio en el flujo
+          - position: sticky top: 0 → se queda pegado al top
+          - z-index: 1 → por DEBAJO de las secciones (z-index: 20)
+          - overflow: visible → el hijo de 100vh sobresale
+          Soluciona el conflicto con el transform de Lenis:
+          al estar dentro del elemento transformado, compite en
+          el mismo stacking context que las secciones.
+        */}
+        <div
+          style={{
+            position: 'sticky',
+            top: 0,
+            height: 0,
+            zIndex: 1,
+            overflow: 'visible',
+            pointerEvents: 'none',
+          }}
+        >
+          <SpeakerImage />
+        </div>
+
         <Hero />
         <RotationSection />
         <ZoomSection />

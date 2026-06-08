@@ -9,29 +9,34 @@ export default function RotationSection() {
   const lineRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    gsap.from(textRef.current, {
-      opacity: 0,
-      x: -80,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '#section-2',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse',
-      },
-    })
+    gsap.fromTo(textRef.current,
+      { opacity: 0, x: -80 },
+      {
+        opacity: 1, x: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#section-2',
+          start: 'top 60%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    )
 
-    gsap.from(lineRef.current, {
-      scaleX: 0,
-      duration: 1.2,
-      ease: 'power3.out',
-      transformOrigin: 'left center',
-      scrollTrigger: {
-        trigger: '#section-2',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse',
-      },
-    })
+    gsap.fromTo(lineRef.current,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: 1.2,
+        ease: 'power3.out',
+        transformOrigin: 'left center',
+        scrollTrigger: {
+          trigger: '#section-2',
+          start: 'top 60%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    )
   }, [])
 
   return (
@@ -41,12 +46,6 @@ export default function RotationSection() {
       style={{ height: '200vh' }}
     >
       <div className="sticky top-0 h-screen flex items-center">
-        {/* Fondo sutil */}
-        <div
-          className="absolute inset-0 transition-all duration-1000"
-          style={{ background: 'linear-gradient(180deg, #0a0a0a 0%, #111111 100%)' }}
-        />
-
         {/* Texto lado izquierdo */}
         <div ref={textRef} className="relative z-10 max-w-xs ml-[6vw] md:ml-[8vw]">
           <div

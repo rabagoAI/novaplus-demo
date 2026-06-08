@@ -2,55 +2,61 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 export default function Hero() {
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const subtitleRef = useRef<HTMLParagraphElement>(null)
+  const titleRef  = useRef<HTMLHeadingElement>(null)
+  const subRef    = useRef<HTMLParagraphElement>(null)
+  const labelRef  = useRef<HTMLParagraphElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.5 })
-    tl.from(titleRef.current, { opacity: 0, y: 40, duration: 1.2, ease: 'power3.out' })
-      .from(subtitleRef.current, { opacity: 0, y: 20, duration: 0.9, ease: 'power2.out' }, '-=0.6')
-      .from(scrollRef.current, { opacity: 0, duration: 0.8 }, '-=0.3')
+    tl.fromTo(labelRef.current,
+        { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' })
+      .fromTo(titleRef.current,
+        { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, '-=0.4')
+      .fromTo(subRef.current,
+        { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, '-=0.5')
+      .fromTo(scrollRef.current,
+        { opacity: 0 }, { opacity: 1, duration: 0.7 }, '-=0.2')
   }, [])
 
   return (
     <section
       id="section-1"
-      className="section relative flex flex-col items-center justify-center"
-      style={{ height: '200vh' }}
+      className="section"
+      style={{ height: '200vh', position: 'relative', zIndex: 20 }}
     >
-      {/* Contenido sticky centrado */}
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center w-full">
-        {/* Glow detrás del altavoz */}
-        <div
-          className="absolute rounded-full blur-3xl opacity-20 pointer-events-none"
-          style={{
-            width: '400px',
-            height: '400px',
-            background: 'radial-gradient(circle, #ff6b35 0%, transparent 70%)',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-          }}
-        />
+      <div className="sticky top-0 h-screen" style={{ zIndex: 20 }}>
 
-        {/* Texto superior */}
-        <div className="text-center mt-[38vh]">
-          <p className="text-xs tracking-[0.4em] text-gray-500 uppercase mb-4 font-space">
+        {/* TÍTULO — zona superior, no se solapa con el altavoz */}
+        <div
+          className="absolute inset-x-0 flex flex-col items-center text-center px-6"
+          style={{ top: '14%' }}
+        >
+          <p
+            ref={labelRef}
+            className="font-space text-xs tracking-[0.4em] uppercase mb-5"
+            style={{ color: '#ff6b35' }}
+          >
             Premium Bluetooth Speaker
           </p>
-
           <h1
             ref={titleRef}
-            className="font-space font-bold text-white leading-none mb-6"
-            style={{ fontSize: 'clamp(4rem, 10vw, 9rem)', letterSpacing: '-0.02em' }}
+            className="font-space font-bold text-white leading-none"
+            style={{ fontSize: 'clamp(3.5rem, 8vw, 7.5rem)', letterSpacing: '-0.02em' }}
           >
             Nova<span style={{ color: '#ff6b35' }}>Pulse</span>
           </h1>
+        </div>
 
+        {/* SUBTÍTULO — zona inferior, debajo del altavoz */}
+        <div
+          className="absolute inset-x-0 flex flex-col items-center text-center px-6"
+          style={{ bottom: '18%' }}
+        >
           <p
-            ref={subtitleRef}
-            className="font-space font-light text-gray-300 text-xl md:text-2xl tracking-wide"
+            ref={subRef}
+            className="font-space font-light text-gray-300 tracking-wide"
+            style={{ fontSize: 'clamp(1rem, 1.8vw, 1.4rem)' }}
           >
             Sound that moves you
           </p>
@@ -59,11 +65,12 @@ export default function Hero() {
         {/* Scroll indicator */}
         <div
           ref={scrollRef}
-          className="absolute bottom-12 flex flex-col items-center gap-3"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
         >
-          <span className="text-xs tracking-[0.3em] text-gray-600 uppercase font-space">Scroll</span>
-          <div className="scroll-bounce w-px h-12 bg-gradient-to-b from-gray-600 to-transparent" />
+          <span className="font-space text-xs tracking-[0.3em] text-gray-600 uppercase">Scroll</span>
+          <div className="scroll-bounce w-px h-10 bg-gradient-to-b from-gray-600 to-transparent" />
         </div>
+
       </div>
     </section>
   )
